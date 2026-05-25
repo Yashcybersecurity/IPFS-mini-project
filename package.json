@@ -1,0 +1,27 @@
+{
+  "name": "ipfs-eth-project",
+  "version": "1.0.0",
+  "description": "IPFS and Ethereum integration for decentralized file storage",
+  "main": "scripts/upload.js",
+  "scripts": {
+    "upload": "node scripts/upload.js",
+    "store": "node scripts/storeCID.js",
+    "retrieve": "node scripts/getCID.js"
+  },
+  "keywords": [
+    "ipfs",
+    "ethereum",
+    "web3",
+    "blockchain"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "ethers": "^6.16.0",
+    "ipfs-http-client": "^55.0.0",
+    "web3": "^1.8.0"
+  },
+  "type": "module"
+  
+}
