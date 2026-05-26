@@ -1,98 +1,491 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>IPFS + Ethereum DApp</title>
+    <title>IPFS Storage</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 50px auto;
-            padding: 20px;
-            background-color: #f5f5f5;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 40px 20px;
         }
-        
-        h1 {
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
             text-align: center;
-            color: #333;
+            margin-bottom: 60px;
         }
-        
-        h2 {
-            color: #667eea;
-            margin-top: 30px;
-            border-bottom: 2px solid #667eea;
-            padding-bottom: 10px;
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
         }
-        
-        input {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 14px;
-            font-family: monospace;
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #7c3aed, #06b6d4);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
         }
-        
-        button {
-            background-color: #667eea;
+
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #7c3aed, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: #888;
+            font-size: 1em;
+        }
+
+        /* Wallet Section */
+        .wallet-section {
+            background: linear-gradient(135deg, #2d2d2d, #1f1f1f);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .wallet-info {
+            display: flex;
+            gap: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 0.85em;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 1em;
+            color: #e0e0e0;
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+
+        .connect-btn {
+            background: linear-gradient(135deg, #7c3aed, #6d28d9);
             color: white;
-            padding: 10px 20px;
             border: none;
-            border-radius: 4px;
+            padding: 12px 24px;
+            border-radius: 8px;
             cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .connect-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(124, 58, 237, 0.4);
+        }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #2d2d2d, #1f1f1f);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .card h2 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            font-size: 1.3em;
+        }
+
+        .card-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 16px;
-            margin: 10px 5px 10px 0;
         }
-        
-        button:hover {
-            background-color: #764ba2;
+
+        .card-left .card-icon {
+            background: rgba(124, 58, 237, 0.2);
+            color: #7c3aed;
         }
-        
+
+        .card-right .card-icon {
+            background: rgba(6, 182, 212, 0.2);
+            color: #06b6d4;
+        }
+
+        .card-right {
+            border-color: #333;
+        }
+
+        .card-subtitle {
+            color: #888;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        /* Input */
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            background: #0f0f0f;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: #e0e0e0;
+            font-size: 0.95em;
+            font-family: 'Monaco', 'Courier New', monospace;
+            margin-bottom: 20px;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        input::placeholder {
+            color: #555;
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #7c3aed, #6d28d9);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(6, 182, 212, 0.3);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, #2d2d2d, #1f1f1f);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .stats-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            font-size: 1.3em;
+        }
+
+        .stats-icon {
+            width: 28px;
+            height: 28px;
+            background: rgba(220, 38, 38, 0.2);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #dc2626;
+        }
+
+        .stats-subtitle {
+            color: #888;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: 700;
+            color: #7c3aed;
+            margin-bottom: 8px;
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Output Section */
+        .output-section {
+            background: linear-gradient(135deg, #2d2d2d, #1f1f1f);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .output-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1em;
+        }
+
+        .output-status {
+            color: #888;
+            font-size: 0.85em;
+        }
+
+        .copy-btn {
+            background: #333;
+            color: #e0e0e0;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #444;
+        }
+
         #output {
-            background-color: white;
-            padding: 15px;
-            margin-top: 20px;
-            border-radius: 4px;
-            border-left: 4px solid #667eea;
-            min-height: 50px;
+            background: #0f0f0f;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            min-height: 150px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.6;
+            color: #06b6d4;
+            overflow-y: auto;
             word-break: break-all;
         }
-        
-        .status {
-            background-color: white;
-            padding: 15px;
-            margin: 10px 0;
+
+        #output::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #output::-webkit-scrollbar-track {
+            background: #0f0f0f;
+        }
+
+        #output::-webkit-scrollbar-thumb {
+            background: #333;
             border-radius: 4px;
-            border-left: 4px solid #667eea;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .wallet-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .wallet-info {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .connect-btn {
+                width: 100%;
+                justify-content: center;
+            }
         }
     </style>
 </head>
 <body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">📦</div>
+                <h1>IPFS Storage</h1>
+            </div>
+            <p>Decentralized file registry on Ethereum</p>
+        </div>
 
-<h1>🌐 IPFS + Ethereum DApp</h1>
+        <!-- Wallet Section -->
+        <div class="wallet-section">
+            <div class="wallet-info">
+                <div class="info-item">
+                    <span class="info-label">Wallet</span>
+                    <span class="info-value" id="account">Not connected</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Network</span>
+                    <span class="info-value" id="network">Not connected</span>
+                </div>
+            </div>
+            <button class="connect-btn" onclick="connectWallet()">
+                <span>🔗</span> Connect
+            </button>
+        </div>
 
-<div class="status">
-    <strong>Account:</strong> <span id="account">Not Connected</span><br>
-    <strong>Network:</strong> <span id="network">Not Connected</span>
-</div>
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Store Card -->
+            <div class="card card-left">
+                <h2>
+                    <div class="card-icon">📝</div>
+                    Store hash
+                </h2>
+                <p class="card-subtitle">Write CID to chain</p>
+                <input type="text" id="hashInput" placeholder="bafkreigtu6u5i3tf2r5fgjvxobllklaqxdy4kyw7jd4bfwqmco6hn5ppsy">
+                <button class="btn btn-primary" onclick="storeHash()">
+                    <span>☑</span> Store on Ethereum
+                </button>
+            </div>
 
-<button onclick="connectWallet()">🔗 Connect Wallet</button>
+            <!-- Retrieve Card -->
+            <div class="card card-right">
+                <h2>
+                    <div class="card-icon">📖</div>
+                    Retrieve hash
+                </h2>
+                <p class="card-subtitle">Read CID from chain</p>
+                <button class="btn btn-secondary" onclick="getHash()" style="margin-bottom: 12px;">
+                    <span>☑</span> Fetch latest hash
+                </button>
+                <button class="btn btn-secondary" onclick="getFileCount()">
+                    <span>☑</span> Get file count
+                </button>
+            </div>
+        </div>
 
-<h2>📤 Store IPFS Hash</h2>
-<input type="text" id="hashInput" placeholder="Enter IPFS CID (e.g., bafkreigtu6u5i3tf2r5fgjvxobllklaqxdy4kyw7jd4bfwqmco6hn5ppsy)">
-<button onclick="storeHash()">Store Hash</button>
+        <!-- Stats Section -->
+        <div class="stats-section">
+            <div class="stats-title">
+                <div class="stats-icon">📊</div>
+                Network stats
+            </div>
+            <p class="stats-subtitle">Live on-chain data</p>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-files">—</div>
+                    <div class="stat-label">Files stored</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">—</div>
+                    <div class="stat-label">Block</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">—</div>
+                    <div class="stat-label">Gas (gwei)</div>
+                </div>
+            </div>
+        </div>
 
-<h2>📥 Retrieve Stored Hash</h2>
-<button onclick="getHash()">Get Hash</button>
+        <!-- Output Section -->
+        <div class="output-section">
+            <div class="output-header">
+                <div class="output-title">
+                    <span>☑</span> Output
+                </div>
+                <div class="output-status">Idle</div>
+            </div>
+            <div id="output">Waiting for action...</div>
+        </div>
+    </div>
 
-<h2>📊 File Count</h2>
-<button onclick="getFileCount()">Get Total Files</button>
-
-<h2>📋 Output</h2>
-<div id="output">Ready...</div>
-
-<script src="https://cdn.jsdelivr.net/npm/web3@1.8.2/dist/web3.min.js"></script>
-<script src="app.js"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.8.2/dist/web3.min.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
