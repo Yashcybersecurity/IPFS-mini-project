@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IPFS + Ethereum DApp</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        
+        h2 {
+            color: #667eea;
+            margin-top: 30px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: monospace;
+        }
+        
+        button {
+            background-color: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px 10px 0;
+        }
+        
+        button:hover {
+            background-color: #764ba2;
+        }
+        
+        #output {
+            background-color: white;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 4px;
+            border-left: 4px solid #667eea;
+            min-height: 50px;
+            word-break: break-all;
+        }
+        
+        .status {
+            background-color: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border-left: 4px solid #667eea;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🌐 IPFS + Ethereum DApp</h1>
+
+<div class="status">
+    <strong>Account:</strong> <span id="account">Not Connected</span><br>
+    <strong>Network:</strong> <span id="network">Not Connected</span>
+</div>
+
+<button onclick="connectWallet()">🔗 Connect Wallet</button>
+
+<h2>📤 Store IPFS Hash</h2>
+<input type="text" id="hashInput" placeholder="Enter IPFS CID (e.g., bafkreigtu6u5i3tf2r5fgjvxobllklaqxdy4kyw7jd4bfwqmco6hn5ppsy)">
+<button onclick="storeHash()">Store Hash</button>
+
+<h2>📥 Retrieve Stored Hash</h2>
+<button onclick="getHash()">Get Hash</button>
+
+<h2>📊 File Count</h2>
+<button onclick="getFileCount()">Get Total Files</button>
+
+<h2>📋 Output</h2>
+<div id="output">Ready...</div>
+
+<script src="https://cdn.jsdelivr.net/npm/web3@1.8.2/dist/web3.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
